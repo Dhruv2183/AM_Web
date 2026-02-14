@@ -1,0 +1,501 @@
+/* ========== FOREVER PAGE ========== */
+.forever-page {
+    min-height: 100vh;
+    background: var(--warm-black);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ========== BACKGROUND ========== */
+.forever-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 30% 50%, rgba(201, 162, 39, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 30%, rgba(106, 13, 69, 0.05) 0%, transparent 50%),
+        linear-gradient(135deg, #1C1C1C 0%, #2A1A22 50%, #1C1C1C 100%);
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--champagne-gold);
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.8);
+    }
+}
+
+/* ========== CONTENT ========== */
+.forever-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 140px 20px 80px;
+    text-align: center;
+}
+
+.forever-intro {
+    margin-bottom: 60px;
+}
+
+.forever-ornament {
+    font-size: 2rem;
+    color: var(--champagne-gold);
+    opacity: 0.35;
+    margin-bottom: 16px;
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.forever-title {
+    font-family: var(--font-script);
+    font-size: 5rem;
+    background: linear-gradient(135deg, var(--champagne-gold), #E8D68A, var(--champagne-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    animation: goldShimmer 4s ease-in-out infinite;
+    background-size: 200% auto;
+    letter-spacing: 2px;
+}
+
+@keyframes goldShimmer {
+    0% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 100% center;
+    }
+
+    100% {
+        background-position: 0% center;
+    }
+}
+
+.forever-ring {
+    font-size: 3rem;
+    animation: ringFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(201, 162, 39, 0.2));
+}
+
+@keyframes ringFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-12px) rotate(-5deg);
+    }
+
+    75% {
+        transform: translateY(-5px) rotate(5deg);
+    }
+}
+
+/* ========== SLIDESHOW ========== */
+.forever-slideshow {
+    margin-bottom: 60px;
+}
+
+.slideshow-frame {
+    width: 340px;
+    height: 340px;
+    margin: 0 auto 24px;
+    border: 1.5px solid rgba(201, 162, 39, 0.2);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(201, 162, 39, 0.12);
+    transition: var(--transition-elegant);
+}
+
+.slideshow-frame:hover {
+    box-shadow: 0 12px 50px rgba(201, 162, 39, 0.2);
+    border-color: rgba(201, 162, 39, 0.35);
+}
+
+.slideshow-slide {
+    width: 100%;
+    height: 100%;
+    animation: slideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.slideshow-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: kenBurns 3.5s ease-in-out;
+}
+
+@keyframes kenBurns {
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.slideshow-img-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 16px 14px;
+    background: linear-gradient(to top, rgba(28, 28, 28, 0.75) 0%, transparent 100%);
+}
+
+.slideshow-label {
+    font-family: var(--font-handwritten);
+    font-size: 1.1rem;
+    color: var(--champagne-gold);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+.slideshow-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+.slideshow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(201, 162, 39, 0.25);
+    cursor: pointer;
+    transition: var(--transition-elegant);
+    padding: 0;
+}
+
+.slideshow-dot.active {
+    background: var(--champagne-gold);
+    transform: scale(1.4);
+    box-shadow: 0 0 12px rgba(201, 162, 39, 0.45);
+}
+
+.slideshow-dot:hover {
+    background: rgba(201, 162, 39, 0.5);
+    transform: scale(1.2);
+}
+
+/* ========== MESSAGE ========== */
+.forever-message {
+    margin-bottom: 60px;
+}
+
+.forever-text-1 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--cream);
+    opacity: 0.85;
+    margin-bottom: 14px;
+    font-style: italic;
+    letter-spacing: 0.3px;
+}
+
+.forever-text-2 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    color: var(--champagne-gold);
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.forever-text-3 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--champagne-gold);
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 30px rgba(201, 162, 39, 0.2);
+}
+
+/* ========== SURPRISE ========== */
+.surprise-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 42px;
+    background: linear-gradient(135deg, var(--champagne-gold), #E8D68A);
+    color: var(--warm-black);
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-elegant);
+    box-shadow: 0 8px 30px rgba(201, 162, 39, 0.25);
+    animation: surprisePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes surprisePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 8px 30px rgba(201, 162, 39, 0.25);
+    }
+
+    50% {
+        box-shadow: 0 8px 50px rgba(201, 162, 39, 0.4);
+    }
+}
+
+.surprise-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 16px 50px rgba(201, 162, 39, 0.45);
+}
+
+.surprise-icon {
+    font-size: 1.3rem;
+    animation: giftShake 1.2s ease-in-out infinite;
+}
+
+@keyframes giftShake {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-8deg);
+    }
+
+    75% {
+        transform: rotate(8deg);
+    }
+}
+
+/* ========== SURPRISE REVEAL ========== */
+.surprise-reveal {
+    position: relative;
+    animation: revealFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes revealFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.sparkle {
+    position: fixed;
+    animation: sparkleAnim 2.5s ease-out infinite;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes sparkleAnim {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1) rotate(180deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+.surprise-card {
+    background: rgba(201, 162, 39, 0.06);
+    border: 1px solid rgba(201, 162, 39, 0.2);
+    border-radius: 26px;
+    padding: 50px 40px;
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 2;
+    transition: var(--transition-elegant);
+}
+
+.surprise-card:hover {
+    border-color: rgba(201, 162, 39, 0.35);
+    box-shadow: 0 12px 40px rgba(201, 162, 39, 0.1);
+}
+
+.surprise-envelope {
+    font-size: 3rem;
+    margin-bottom: 24px;
+}
+
+.surprise-heading {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: var(--champagne-gold);
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.surprise-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    line-height: 2;
+    color: var(--cream);
+    opacity: 0.85;
+    margin-bottom: 30px;
+    letter-spacing: 0.2px;
+}
+
+.surprise-date {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.surprise-date span {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--cream);
+    opacity: 0.55;
+}
+
+.surprise-date strong {
+    font-family: var(--font-handwritten);
+    font-size: 2rem;
+    color: var(--champagne-gold);
+    text-shadow: 0 0 20px rgba(201, 162, 39, 0.2);
+}
+
+.surprise-signature {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+    opacity: 0.75;
+    font-style: italic;
+    line-height: 2;
+}
+
+.signature-name {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: var(--champagne-gold);
+    text-shadow: 0 2px 10px rgba(201, 162, 39, 0.15);
+}
+
+/* ========== FOOTER ========== */
+.forever-footer {
+    position: relative;
+    z-index: 1;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(201, 162, 39, 0.08);
+}
+
+.forever-footer p {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--cream);
+    opacity: 0.45;
+    margin-bottom: 6px;
+}
+
+.footer-since {
+    font-family: var(--font-handwritten);
+    font-size: 1rem !important;
+    color: var(--champagne-gold) !important;
+    opacity: 0.6 !important;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .forever-title {
+        font-size: 3.5rem;
+    }
+
+    .slideshow-frame {
+        width: 220px;
+        height: 220px;
+    }
+
+    .slideshow-emoji {
+        font-size: 3.5rem;
+    }
+
+    .forever-text-1,
+    .forever-text-2 {
+        font-size: 1.3rem;
+    }
+
+    .forever-text-3 {
+        font-size: 1.5rem;
+    }
+
+    .surprise-card {
+        padding: 35px 25px;
+    }
+
+    .surprise-heading {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .forever-title {
+        font-size: 2.5rem;
+    }
+
+    .surprise-text {
+        font-size: 1rem;
+    }
+}
